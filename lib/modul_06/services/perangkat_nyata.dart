@@ -6,29 +6,27 @@ import 'service_lokasi.dart';
 
 /// Implementasi nyata `PerangkatLampiran` yang memakai plugin.
 class PerangkatNyata implements PerangkatLampiran {
-  final ServiceLokasi _lokasi;
-  final PemilihFoto _foto;
-  final PemilihBerkas _berkas;
+  final ServiceLokasi lokasi;
+  final PemilihFoto foto;
+  final PemilihBerkas berkas;
 
   PerangkatNyata({
-    ServiceLokasi lokasi = const ServiceLokasiGeolocator(),
+    this.lokasi = const ServiceLokasiGeolocator(),
     PemilihFoto? foto,
-    PemilihBerkas berkas = const PemilihBerkas(),
-  })  : _lokasi = lokasi,
-        _foto = foto ?? PemilihFoto(),
-        _berkas = berkas;
+    this.berkas = const PemilihBerkas(),
+  }) : foto = foto ?? PemilihFoto();
 
   @override
-  Future<HasilPilih> pilihFoto() => _foto.pilih();
+  Future<HasilPilih> pilihFoto() => foto.pilih();
 
   @override
-  Future<HasilPilih> pilihBerkas() => _berkas.pilih();
+  Future<HasilPilih> pilihBerkas() => berkas.pilih();
 
   @override
-  Future<HasilPilih> pilihLokasi() => pilihLokasiDari(_lokasi);
+  Future<HasilPilih> pilihLokasi() => pilihLokasiDari(lokasi);
 
   @override
-  Future<void> bukaPengaturan() => _lokasi.bukaPengaturan();
+  Future<void> bukaPengaturan() => lokasi.bukaPengaturan();
 }
 
 /// Alias agar nama fungsi di berkas ini tidak bentrok dengan metode kelas.

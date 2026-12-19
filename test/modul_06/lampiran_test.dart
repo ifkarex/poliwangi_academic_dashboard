@@ -10,13 +10,11 @@ import 'package:poliwangi_academic_dashboard/modul_06/services/service_lokasi.da
 class _LokasiPalsu implements ServiceLokasi {
   final bool aktif;
   final IzinLokasi izinAwal;
-  final IzinLokasi izinSetelahMinta;
   int jumlahMinta = 0;
 
   _LokasiPalsu({
     this.aktif = true,
     this.izinAwal = IzinLokasi.diberikan,
-    this.izinSetelahMinta = IzinLokasi.diberikan,
   });
 
   @override
@@ -28,7 +26,7 @@ class _LokasiPalsu implements ServiceLokasi {
   @override
   Future<IzinLokasi> mintaIzin() async {
     jumlahMinta++;
-    return izinSetelahMinta;
+    return IzinLokasi.diberikan;
   }
 
   @override

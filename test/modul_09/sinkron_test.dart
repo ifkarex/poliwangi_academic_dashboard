@@ -45,8 +45,7 @@ void main() {
       await tester.tap(find.text('Sinkronkan'));
       await tester.pump();
 
-      final FilledButton tombol =
-          tester.widget<FilledButton>(_tombol);
+      final FilledButton tombol = tester.widget<FilledButton>(_tombol);
       expect(tombol.onPressed, isNull);
 
       // Habiskan sisa aliran agar tidak ada timer yang menggantung.
@@ -57,11 +56,11 @@ void main() {
         (WidgetTester tester) async {
       await tester.pumpWidget(_bungkus());
       await tester.tap(find.text('Sinkronkan'));
+      await tester.pump(); // frame ini yang mulai mendengarkan aliran
       await tester.pump(const Duration(seconds: 1));
 
       expect(find.text('Sinkronisasi selesai.'), findsOneWidget);
-      final FilledButton tombol =
-          tester.widget<FilledButton>(_tombol);
+      final FilledButton tombol = tester.widget<FilledButton>(_tombol);
       expect(tombol.onPressed, isNotNull);
     });
 
@@ -69,16 +68,14 @@ void main() {
         (WidgetTester tester) async {
       await tester.pumpWidget(_bungkus(gagal: true));
       await tester.tap(find.text('Sinkronkan'));
+      await tester.pump();
       await tester.pump(const Duration(seconds: 1));
       expect(find.text('Sinkronisasi terputus.'), findsOneWidget);
 
       await tester.tap(find.text('Sinkronkan'));
       await tester.pump();
       expect(find.text('Sinkronisasi terputus.'), findsNothing);
-      expect(
-        tester.widget<FilledButton>(_tombol).onPressed,
-        isNull,
-      );
+      expect(tester.widget<FilledButton>(_tombol).onPressed, isNull);
 
       await tester.pump(const Duration(seconds: 1));
     });
