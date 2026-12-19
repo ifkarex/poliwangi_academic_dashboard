@@ -1,4 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Modul 06: lokasi hanya saat dipakai. Lokasi kasar cukup untuk lampiran tugas. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <!-- Modul 13: akses jaringan (server latihan di aplikasi tidak memakainya, API sungguhan butuh). -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="poliwangi_academic_dashboard"
         android:name="${applicationName}"
